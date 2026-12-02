@@ -5,6 +5,8 @@ export const theme = {
     accentDark: "#a00d24",
     navy: "#0f2341",
     navySoft: "#2b4170",
+    facebook: "#1877f2",
+    facebookDark: "#0d65d9",
     surface: "#f5f6f8",
     text: "#0f2341",
     textMuted: "#5a6478",

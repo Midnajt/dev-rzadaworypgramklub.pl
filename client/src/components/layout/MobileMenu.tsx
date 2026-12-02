@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { assets } from "@/config/assets";
 import { newsArchiveAnchor } from "@/content/news";
 import { mobileDestinations, NAV_ITEMS, type MobileEntry, type NavItem } from "@/config/nav";
 import { site } from "@/config/site";
@@ -128,6 +129,16 @@ export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: ()
       </ul>
       <a className="mnav__login btn btn--primary" href={site.amodit} rel="noopener noreferrer" target="_blank">
         {t("nav.login")}
+      </a>
+      <a
+        className="mnav__operator"
+        href={site.lzs}
+        rel="noopener noreferrer"
+        target="_blank"
+        aria-label={t("footer.lzsLabel", { org: site.address.org })}
+      >
+        <span>{t("footer.operator")}</span>
+        <img src={assets.logo} alt="" width={192} height={192} />
       </a>
     </div>
   );

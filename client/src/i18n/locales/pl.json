@@ -35,12 +35,7 @@
     "homePage": "Strona główna",
     "allNews": "Wszystkie aktualności",
     "allPosts": "Wszystkie wpisy",
-    "faqPage": "Pytania i odpowiedzi",
-    "logoSizePreview": "Podgląd rozmiaru logo w nagłówku",
-    "logoSizeGroup": "Wariant rozmiaru znaku programu",
-    "logoSizeS": "Mały",
-    "logoSizeM": "Średni",
-    "logoSizeL": "Duży"
+    "faqPage": "Pytania i odpowiedzi"
   },
   "hero": {
     "eyebrow": "Edycja 2026",
@@ -49,8 +44,8 @@
   },
   "home": {
     "fundUse": {
-      "title": "W jaki sposób kluby wykorzystują nasze środki",
-      "lead": "Dotacja idzie na wynagrodzenie szkoleniowca, sprzęt albo obóz. W 2025 roku skorzystało z niej ponad 360 tys. dzieci i młodzieży.",
+      "title": "W jaki sposób kluby wykorzystują środki w ramach Programu „KLUB”",
+      "lead": "Dofinansowanie zostało przeznaczone na wynagrodzenie trenerów, zakup sprzętu sportowego oraz organizację obozów sportowych. W 2025 roku ze wsparcia skorzystało ponad 360 tys. dzieci i młodzieży.",
       "prev": "Poprzednie",
       "next": "Następne",
       "cards": {
@@ -279,6 +274,10 @@
     "stock": "Część zdjęć i filmów pochodzi ze stocku",
     "addPatternLabel": "AddPattern — addpattern.pl (otwiera się w nowej karcie)",
     "helpline": "Infolinia {{phone}}",
-    "msitLabel": "Ministerstwo Sportu i Turystyki — strona gov.pl (otwiera się w nowej karcie)"
+    "operator": "Operatorem programu jest",
+    "lzsLabel": "Operatorem programu jest {{org}} — lzs.pl (otwiera się w nowej karcie)",
+    "lzsLogoLabel": "{{org}} — lzs.pl (otwiera się w nowej karcie)",
+    "msitLabel": "Ministerstwo Sportu i Turystyki — strona gov.pl (otwiera się w nowej karcie)",
+    "facebookLabel": "Facebook — profil Rządowego Programu KLUB (otwiera się w nowej karcie)"
   }
 }
