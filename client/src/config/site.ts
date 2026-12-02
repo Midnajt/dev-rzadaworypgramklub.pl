@@ -6,6 +6,7 @@ export const site = {
   amodit: "https://wnioski.rzadowyprogramklub.pl",
   facebook: "https://www.facebook.com/rzadowyprogramklub/",
   lzs: "https://lzs.pl/",
+  msit: "https://www.gov.pl/web/sport",
   emailOffice: "biuro@rzadowyprogramklub.pl",
   emailHelp: "pomoc@rzadowyprogramklub.pl",
   phoneNational: "+48667099565",

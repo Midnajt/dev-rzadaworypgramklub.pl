@@ -4,6 +4,9 @@ import App from "./App";
 import { HashViewProvider } from "./lib/hash-view";
 import "./i18n";
 import "./index.css";
+import { initNavLogoSizeFromStorage } from "./lib/nav-logo-size";
+
+initNavLogoSizeFromStorage();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

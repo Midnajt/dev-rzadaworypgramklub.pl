@@ -27,6 +27,7 @@ import galleryTaekwondoUrl from "../../assets/gallery/taekwondo.jpg?url";
 import galleryTennisUrl from "../../assets/gallery/tenis.jpg?url";
 import gallerySailingUrl from "../../assets/gallery/zeglarstwo.jpg?url";
 import logoUrl from "../../assets/logo-min.png?url";
+import msitLogoUrl from "../../assets/msit-logo.png?url";
 import programLogoUrl from "../../assets/program-logo.png?url";
 
 const publicUrl = (path: string) =>
@@ -35,6 +36,7 @@ const publicUrl = (path: string) =>
 export const assets = {
   logo: logoUrl,
   programLogo: programLogoUrl,
+  msitLogo: msitLogoUrl,
   addPatternLogo: addPatternLogoUrl,
   heroVideo: publicUrl("assets/video/hero.mp4"),
   heroPoster: publicUrl("assets/images/hero-poster.jpg"),
