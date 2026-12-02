@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { FacebookIcon } from "@/components/icons/FacebookIcon";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /** Same key and shape as the boot script in `client/index.html`. */
@@ -279,6 +281,17 @@ export function AccessibilityToolbar() {
       className={cn("a11y-toolbar", open && "is-open")}
       aria-label={t("a11y.toolbar")}
     >
+      <a
+        className="a11y-toolbar__facebook"
+        href={site.facebook}
+        rel="noopener noreferrer"
+        target="_blank"
+        aria-label={t("footer.facebookLabel")}
+      >
+        <FacebookIcon />
+      </a>
+
+      <div className="a11y-toolbar__slide">
       <button
         ref={toggleRef}
         type="button"
@@ -368,6 +381,7 @@ export function AccessibilityToolbar() {
             <span>{t("a11y.reset")}</span>
           </button>
         </div>
+      </div>
       </div>
     </nav>
   );

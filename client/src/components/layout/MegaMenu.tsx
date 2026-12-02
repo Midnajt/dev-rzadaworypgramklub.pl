@@ -1,6 +1,8 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { assets } from "@/config/assets";
 import type { MegaTopic, NavItem } from "@/config/nav";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { HashLink } from "./HashLink";
 
@@ -149,6 +151,16 @@ export function MegaPanel({ item, open, onNavigate }: Pick<MegaMenuProps, "item"
           )}
         </div>
       </div>
+      <a
+        className="mega-panel__operator"
+        href={site.lzs}
+        rel="noopener noreferrer"
+        target="_blank"
+        aria-label={t("footer.lzsLabel", { org: site.address.org })}
+      >
+        <span>{t("footer.operator")}</span>
+        <img src={assets.logo} alt="" width={192} height={192} />
+      </a>
     </div>
   );
 }

@@ -101,27 +101,42 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
 
 .a11y-toolbar {
   position: fixed;
-  top: 200px;
+  top: 0;
   right: 0;
   z-index: 1102;
-  width: min(280px, calc(100vw - 68px));
+  width: 0;
+  height: 0;
+  overflow: visible;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
   font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.4;
   color: var(--color-navy);
   color-scheme: light;
+}
+
+.a11y-toolbar__slide {
+  position: fixed;
+  top: 200px;
+  right: 0;
+  z-index: 0;
+  width: min(280px, calc(100vw - 68px));
+  pointer-events: none;
   transform: translateX(100%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.a11y-toolbar.is-open {
+.a11y-toolbar.is-open .a11y-toolbar__slide {
   transform: translateX(0);
 }
 
-.a11y-toolbar__toggle {
-  position: absolute;
-  top: 0;
-  right: 100%;
+.a11y-toolbar__toggle,
+.a11y-toolbar__facebook {
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 52px;
@@ -129,16 +144,32 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
   padding: 10px;
   border: 0;
   border-radius: 12px 0 0 12px;
-  background: var(--color-navy);
   color: var(--color-white);
-  box-shadow:
-    inset 0 -3px 0 var(--color-accent),
-    -8px 10px 24px rgba(15, 35, 65, 0.22);
+  box-shadow: -8px 10px 24px rgba(15, 35, 65, 0.22);
   cursor: pointer;
+  pointer-events: auto;
   transition: background-color 0.2s ease;
 }
 
-.a11y-toolbar__toggle svg {
+.a11y-toolbar__toggle {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  background: var(--color-navy);
+  box-shadow:
+    inset 0 -3px 0 var(--color-accent),
+    -8px 10px 24px rgba(15, 35, 65, 0.22);
+}
+
+.a11y-toolbar__facebook {
+  position: fixed;
+  top: 140px;
+  right: 0;
+  background: var(--color-facebook);
+}
+
+.a11y-toolbar__toggle svg,
+.a11y-toolbar__facebook svg {
   width: 30px;
   height: 30px;
   display: block;
@@ -148,7 +179,13 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
   background: var(--color-navy-soft);
 }
 
-.a11y-toolbar__toggle:focus-visible {
+.a11y-toolbar__facebook:hover {
+  background: var(--color-facebook-dark);
+  color: var(--color-white);
+}
+
+.a11y-toolbar__toggle:focus-visible,
+.a11y-toolbar__facebook:focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: -5px;
 }
@@ -162,6 +199,7 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
 }
 
 .a11y-toolbar.is-open .a11y-toolbar__panel {
+  pointer-events: auto;
   box-shadow: -12px 16px 40px rgba(15, 35, 65, 0.16);
 }
 
@@ -360,7 +398,7 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a11y-toolbar {
+  .a11y-toolbar__slide {
     transition: none;
   }
 }

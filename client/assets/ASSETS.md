@@ -13,7 +13,7 @@ Czytaj ten plik przed dodaniem zdjęcia.
 | `public/assets/images/icon-192.png` | Ikona 192×192 (Android) z `custom-assets/logo-lzs-min.png` |
 | `public/assets/images/apple-touch-icon.png` | Ikona iOS 180×180: logo 152 px na białym tle |
 | `public/assets/images/og-image.jpg` | Podgląd linku (Messenger, WhatsApp, Facebook): `custom-assets/murawa-1.jpg` (dawniej `example1.jpg`) przycięte do 1200×630, `-q:v 4` (około 100 KB) |
-| `logo-min.png` | Logo LZS (`assets.logo`), zmniejszone do 192×192. Źródło `custom-assets/logo-lzs-min.png`. Zostaje przy faviconach; w nagłówku jest `program-logo.png` |
+| `logo-min.png` | Okrągły znak LZS (`assets.logo`), zmniejszony do 192×192. Źródło `custom-assets/logo-lzs-min.png`. Favicony biorą ten sam plik. W stopce stoi przy zdaniu „Operatorem programu jest” i prowadzi na `site.lzs`. W nagłówku jest `program-logo.png` |
 | `program-logo.png` | Znak „Witaj w Klubie” (`assets.programLogo`), kopia `custom-assets/rzadowy-program-klub-logo.png` (490×433, RGBA). W nagłówku (wysokość 3,25 rem) i w stopce |
 | `msit-logo.png` | Logotyp MSiT (`assets.msitLogo`), źródło `https://www.gov.pl/img/units/msit/05_znak_uproszczony_kolor_biale_tlo.png` (1136×432, RGBA). Link w stopce do `site.msit` |
 | `addpattern-logo.png` | Logo AddPattern w stopce (`assets.addPatternLogo`). Źródło `custom-assets/logo-addpattern.png` (dawniej `logo_icon.png`, paleta pal8), zmniejszone do 96×96 z `-vf "format=rgba,scale=96:96" -pix_fmt rgba`, bo bez tego ffmpeg gubi przezroczystość |

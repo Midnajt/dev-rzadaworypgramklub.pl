@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
+import { FacebookIcon } from "@/components/icons/FacebookIcon";
 import { assets } from "@/config/assets";
 import { site } from "@/config/site";
 import { HashLink } from "./HashLink";
 
 export function Footer() {
   const { t } = useTranslation();
-  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
@@ -24,17 +24,17 @@ export function Footer() {
             >
               <img src={assets.msitLogo} alt="" width={1136} height={432} loading="lazy" decoding="async" />
             </a>
+            <a
+              className="site-footer__operator"
+              href={site.lzs}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={t("footer.lzsLabel", { org: site.address.org })}
+            >
+              <span>{t("footer.operator")}</span>
+              <img src={assets.logo} alt="" width={192} height={192} loading="lazy" decoding="async" />
+            </a>
           </div>
-          <p className="site-footer__copy">{t("footer.copy", { year, name: site.name })}</p>
-          <a
-            className="site-footer__msit"
-            href={site.msit}
-            rel="noopener noreferrer"
-            target="_blank"
-            aria-label={t("footer.msitLabel")}
-          >
-            <img src={assets.msitLogo} alt="" width={1136} height={432} loading="lazy" decoding="async" />
-          </a>
         </div>
         <nav className="site-footer__nav" aria-label={t("footer.nav")}>
           <HashLink to="#">{t("nav.home")}</HashLink>
@@ -55,6 +55,15 @@ export function Footer() {
           <p className="site-footer__copy">
             <a href={`mailto:${site.emailOffice}`}>{site.emailOffice}</a>
           </p>
+          <a
+            className="site-footer__facebook"
+            href={site.facebook}
+            rel="noopener noreferrer"
+            target="_blank"
+            aria-label={t("footer.facebookLabel")}
+          >
+            <FacebookIcon />
+          </a>
         </div>
       </div>
       <div className="footer-credit">
