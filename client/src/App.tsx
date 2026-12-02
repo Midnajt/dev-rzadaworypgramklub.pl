@@ -84,8 +84,10 @@ export default function App() {
         view={missingNews ? { name: "notFound" } : view}
         pageTitle={newsPost?.title}
       />
-      <NavLogoSizePreview />
-      <Navbar />
+      <div className="site-chrome">
+        <NavLogoSizePreview />
+        <Navbar />
+      </div>
       <CurrentView />
       <Footer />
     </>

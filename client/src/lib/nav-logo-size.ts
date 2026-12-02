@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { syncLogoPreviewBarHeight } from "@/lib/logo-preview-bar-height";
 
 export type NavLogoSize = "sm" | "md" | "lg";
 
@@ -10,8 +11,6 @@ export const NAV_LOGO_SIZES: Record<NavLogoSize, { logoHeight: string; headerHei
   md: { logoHeight: "4.25rem", headerHeight: "5.5rem" },
   lg: { logoHeight: "5.25rem", headerHeight: "6.25rem" },
 };
-
-export const LOGO_PREVIEW_BAR_HEIGHT = "2.75rem";
 
 function isNavLogoSize(value: string | null): value is NavLogoSize {
   return value === "sm" || value === "md" || value === "lg";
@@ -33,8 +32,7 @@ function applySizeToDocument(size: NavLogoSize) {
   root.dataset.navLogoSize = size;
   root.style.setProperty("--nav-logo-h", logoHeight);
   root.style.setProperty("--header-h", headerHeight);
-  root.style.setProperty("--logo-preview-bar-h", LOGO_PREVIEW_BAR_HEIGHT);
-  root.style.setProperty("--chrome-h", "calc(var(--header-h) + var(--logo-preview-bar-h))");
+  syncLogoPreviewBarHeight();
 }
 
 export function initNavLogoSizeFromStorage() {

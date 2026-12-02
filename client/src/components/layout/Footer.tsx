@@ -11,19 +11,21 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__brand">
-          <HashLink className="logo" to="#" aria-label={t("nav.logo")}>
-            <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
-          </HashLink>
+          <div className="site-footer__logos">
+            <HashLink className="logo site-footer__logo-tile" to="#" aria-label={t("nav.logo")}>
+              <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
+            </HashLink>
+            <a
+              className="site-footer__msit site-footer__logo-tile"
+              href={site.msit}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={t("footer.msitLabel")}
+            >
+              <img src={assets.msitLogo} alt="" width={1136} height={432} loading="lazy" decoding="async" />
+            </a>
+          </div>
           <p className="site-footer__copy">{t("footer.copy", { year, name: site.name })}</p>
-          <a
-            className="site-footer__msit"
-            href={site.msit}
-            rel="noopener noreferrer"
-            target="_blank"
-            aria-label={t("footer.msitLabel")}
-          >
-            <img src={assets.msitLogo} alt="" width={1136} height={432} loading="lazy" decoding="async" />
-          </a>
         </div>
         <nav className="site-footer__nav" aria-label={t("footer.nav")}>
           <HashLink to="#">{t("nav.home")}</HashLink>
