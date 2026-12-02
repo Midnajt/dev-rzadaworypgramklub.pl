@@ -8,6 +8,8 @@ Kroki są w `StepScroll`. Cztery rekordy w `content/home-samples.ts` (piłka no�
 
 Karuzela kart jest w `TextCardCarousel`. Sześć linków hash (regulamin, FAQ, aktualności, podstawowe informacje, kontakt, do pobrania), na szerokim ekranie trzy karty, między 761 a 900 px dwie, na telefonie jedna. Strzałki „Poprzednie” i „Następne” oraz przeciągnięcie przesuwają rząd o jedną kartę przez `translateX`. Skrajne karty są dublowane, a po animacji indeks wraca bez drugiego ruchu. Bez autoplay. Karty poza kadrem mają `inert`.
 
+test
+
 Mapa reszty strony Squarespace (wyszukiwarka domen, accordion, logotypy, wideo z sekcji conversion) nie weszła: dokument oznacza ją jako poza wzorem.
 
 Sprawdzone na `http://localhost:5173`: przed kadrem nagłówek ma opacity 0 i `translateY(24px)`, po dojechaniu zostaje; scroll w górę go nie chowa. Cztery kroki rozjaśniają się razem ze zdjęciem, sticky `top` około 137 px. Karuzela: następna z −1136 px na −1515 px, osiem kroków dalej pętla bez pustego kadru, przeciągnięcie i Enter na przycisku działają, klik karty otwiera `#/regulamin`. Przy 390 px baner kroków ma zdjęcie pod tekstem, karta ma szerokość viewportu. Reduced motion: tekst od razu, kroki opacity 1, zdjęcia przy tekście, przejście karuzeli 0 s. `tsc -b` i eslint bez błędów. Na FTP nic nie poszło.
