@@ -267,3 +267,19 @@ Po otwarciu panelu dostępności ikona Facebooka zostaje przy prawej krawędzi e
 Linijka „Operatorem programu jest” w mega-menu ma `justify-content: flex-end`, więc tekst i logo LZS siedzą przy prawej krawędzi panelu. Z paska dostępności zszedł link LZS; belka wróciła na `top: 200px`, Facebook 60 px nad przyciskiem. Sprawdzone na localhost:5173. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/operator_mega_bez_lzs_paska_20261202.md`.
 
 Przy otwieraniu panelu dostępności Facebook zostaje przy prawej krawędzi (`position: fixed`, poza przesuwanym blokiem). Przycisk jedzie z panelem: oba są w `.a11y-toolbar__slide` z `translateX(100%)` → `0`, a przycisk wisi na lewej krawędzi slajdu (`right: 100%`). Sam panel nie ma własnego `transform`, więc zamknięty jest poza ekranem. Sprawdzone na localhost. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/a11y_panel_bez_ruchu_ikon_20261202.md`.
+
+Kontakt w stopce jest rzędem na całą szerokość kontenera, a logotypy programu, MSiT i linijka operatora stoją pod wyśrodkowaną nawigacją. Przy 1112 px kontakt ma 1024 px, Facebook w stopce jest 36 px od pływającej ikony, a przy 390 px całość schodzi w kolumnę bez poziomego scrolla. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/stopka_uklad_20261202.md`.
+
+Przy otwartej szufladzie mobilnej znikają ikona Facebooka i przycisk dostępności (razem z ewentualnie otwartym panelem), a pod „Zaloguj się” jest „Operatorem programu jest” z logo LZS (link na lzs.pl). Wejście w dział menu zdejmuje tę linijkę, powrót ją przywraca; zamknięcie szuflady oddaje pasek. Sprawdzone na localhost:5174 przy 485 px (Facebook i przycisk `visibility: hidden`, linijka 22 px pod przyciskiem logowania). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/menu_mobilne_operator_20261202.md`.
+
+Linijka operatora w szufladzie ma ten sam układ co w mega-menu: kreska nad tekstem, zdanie i logo LZS dosunięte do prawej, logo 2,25 rem. Przy oknie 524 px rząd ma tę samą szerokość co „Zaloguj się” (484 px) i wysokość 51 px. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/menu_mobilne_operator_mega_20261202.md`.
+
+Serwer na porcie 5173 trzymał starą wersję `MobileMenu.tsx` (bez linijki), choć CSS już ją miał; ponowne zapisanie pliku odświeżyło moduł. Po przeładowaniu `http://localhost:5173/` linijka jest w DOM (przy 390 px top 359, wysokość 51, tekst widoczny). Na FTP nic nie poszło.
+
+Logotypy w stopce zajmują całą szerokość kontenera i stoją obok siebie, a menu jest dosunięte do prawej krawędzi. Kontakt ma infolinię, e-mail i Facebooka jedno pod drugim, w tym samym wierszu co menu. Przy 390 px płytki zostają obok siebie, a operator schodzi niżej, bo nie mieści się w wierszu. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/stopka_rzad_logo_20261202.md`.
+
+W stopce nawigacja jest przy lewej krawędzi kontenera, a infolinia, e-mail i Facebook przy prawej; linki menu są wyrównane do lewej. Zszedł `padding-right` rzędu poniżej 1224 px, więc prawa krawędź kontaktu pokrywa się z kontenerem, a przy 390 px kontakt schodzi niżej i zostaje dosunięty do prawej, bez poziomego scrolla. Sprawdzone na localhost:5174 przy 880, 1280 i 390 px; na FTP nic nie poszło, szczegóły w `.cursor/reports/stopka_nav_lewo_20261202.md`.
+
+Znaki w stopce idą od lewej: „Operatorem programu jest” z logo LZS, logotyp MSiT, znak programu, a cały rząd jest wyśrodkowany. Przy 390 px operator zostaje na środku pierwszego wiersza, a dwa logotypy schodzą niżej i też są na środku, bez poziomego scrolla. Sprawdzone na localhost:5174 przy 880 i 390 px; na FTP nic nie poszło, szczegóły w `.cursor/reports/stopka_znaki_srodek_20261202.md`.
+
+Poniżej 761 px kontakt w stopce schodzi pod rząd znaków: menu zostaje u góry, potem logotypy, na końcu infolinia. Na szerszym oknie menu i kontakt zostają w jednym rzędzie, a znaki pod nimi. Sprawdzone na localhost:5174 przy 390 i 880 px; na FTP nic nie poszło, szczegóły w `.cursor/reports/stopka_kontakt_pod_znakami_20261202.md`.

@@ -168,6 +168,13 @@ html.a11y-contrast body .logo__img:not(.a11y-toolbar *) {
   background: var(--color-facebook);
 }
 
+/* The open drawer covers the right edge; the bar sits above the header. */
+#root:has(.nav.is-open) .a11y-toolbar__facebook,
+#root:has(.nav.is-open) .a11y-toolbar__slide {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .a11y-toolbar__toggle svg,
 .a11y-toolbar__facebook svg {
   width: 30px;
