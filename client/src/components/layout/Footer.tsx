@@ -15,6 +15,15 @@ export function Footer() {
             <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
           </HashLink>
           <p className="site-footer__copy">{t("footer.copy", { year, name: site.name })}</p>
+          <a
+            className="site-footer__msit"
+            href={site.msit}
+            rel="noopener noreferrer"
+            target="_blank"
+            aria-label={t("footer.msitLabel")}
+          >
+            <img src={assets.msitLogo} alt="" width={1136} height={432} loading="lazy" decoding="async" />
+          </a>
         </div>
         <nav className="site-footer__nav" aria-label={t("footer.nav")}>
           <HashLink to="#">{t("nav.home")}</HashLink>

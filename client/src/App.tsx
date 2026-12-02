@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AccessibilityToolbar } from "@/components/layout/AccessibilityToolbar";
 import { DocumentMeta } from "@/components/layout/DocumentMeta";
 import { Footer } from "@/components/layout/Footer";
+import { NavLogoSizePreview } from "@/components/layout/NavLogoSizePreview";
 import { Navbar } from "@/components/layout/Navbar";
 import { IntroFade } from "@/components/motion/IntroFade";
 import { BasicsPage } from "@/components/pages/BasicsPage";
@@ -83,6 +84,7 @@ export default function App() {
         view={missingNews ? { name: "notFound" } : view}
         pageTitle={newsPost?.title}
       />
+      <NavLogoSizePreview />
       <Navbar />
       <CurrentView />
       <Footer />

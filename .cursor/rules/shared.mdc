@@ -245,3 +245,5 @@ Sprawdzone na localhost:5173 (okno 1191 px: przycisk left 1124, tło `rgb(15, 35
 Przycisk dostępności jest granatowy (`#0f2341`) z czerwoną kreską, a okienko ma ten sam pas nagłówka: wielkość tekstu to regulator ze skalą, wygląd i czytanie są osobnymi grupami, a włączona pozycja dostaje granatową ikonę i czerwoną kreskę.
 Szarość, kontrast i jasne tło nadal się wykluczają, wybór zostaje w `localStorage`, a sam pasek w wysokim kontraście zostaje granatowy i biały.
 Sprawdzone na localhost:5173 (okno 1191 px: przycisk left 1124, tło `rgb(15, 35, 65)`, Escape wraca fokus, reset schodzi do 100%; 390 px: panel 280 px, etykiety mieszczą się, hamburger bez kolizji). Na FTP nic nie poszło i nie było commita. Szczegóły: `.cursor/reports/panel_dostepnosci_wyglad_20261125.md`.
+
+W stopce jest logotyp MSiT (`client/assets/msit-logo.png`, źródło gov.pl) z linkiem do `https://www.gov.pl/web/sport`. Nad belką nawigacji działa pasek podglądu trzech wysokości znaku programu (Mały 3,25 rem, Średni 4,25 rem, Duży 5,25 rem); wybór zostaje w `localStorage`, a `--chrome-h` liczy też wysokość paska. Na FTP nic nie poszło. Szczegóły: `.cursor/reports/msit_logo_podglad_20261202.md`.

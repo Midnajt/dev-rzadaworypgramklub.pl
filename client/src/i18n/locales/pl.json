@@ -35,7 +35,12 @@
     "homePage": "Strona główna",
     "allNews": "Wszystkie aktualności",
     "allPosts": "Wszystkie wpisy",
-    "faqPage": "Pytania i odpowiedzi"
+    "faqPage": "Pytania i odpowiedzi",
+    "logoSizePreview": "Podgląd rozmiaru logo w nagłówku",
+    "logoSizeGroup": "Wariant rozmiaru znaku programu",
+    "logoSizeS": "Mały",
+    "logoSizeM": "Średni",
+    "logoSizeL": "Duży"
   },
   "hero": {
     "eyebrow": "Edycja 2026",
@@ -273,6 +278,7 @@
     "addPattern": "AddPattern",
     "stock": "Część zdjęć i filmów pochodzi ze stocku",
     "addPatternLabel": "AddPattern — addpattern.pl (otwiera się w nowej karcie)",
-    "helpline": "Infolinia {{phone}}"
+    "helpline": "Infolinia {{phone}}",
+    "msitLabel": "Ministerstwo Sportu i Turystyki — strona gov.pl (otwiera się w nowej karcie)"
   }
 }
