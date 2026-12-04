@@ -14,8 +14,8 @@ import { HomePage } from "@/components/pages/HomePage";
 import { NewsPage } from "@/components/pages/NewsPage";
 import { NotFoundPage } from "@/components/pages/NotFoundPage";
 import { RegulationsPage } from "@/components/pages/RegulationsPage";
-import { findNewsPost } from "@/content/news";
 import { useHashView } from "@/lib/hash-view";
+import { useSiteContent } from "@/lib/SiteContentProvider";
 
 /** Same offset as today: `scroll-padding-top` on `html` and `scroll-margin` on the target. */
 function scrollToHashTarget(anchor: string | undefined) {
@@ -32,11 +32,12 @@ function scrollToHashTarget(anchor: string | undefined) {
 
 function CurrentView() {
   const { view } = useHashView();
+  const { findPost, status } = useSiteContent();
   switch (view.name) {
     case "home":
       return <HomePage />;
     case "news":
-      if (view.slug && !findNewsPost(view.slug)) return <NotFoundPage />;
+      if (view.slug && status !== "loading" && !findPost(view.slug)) return <NotFoundPage />;
       return <NewsPage />;
     case "faq":
       return <FaqPage />;
@@ -58,8 +59,9 @@ function CurrentView() {
 export default function App() {
   const { view, scrollTick } = useHashView();
   const { t } = useTranslation();
-  const newsPost = view.name === "news" ? findNewsPost(view.slug) : undefined;
-  const missingNews = view.name === "news" && Boolean(view.slug) && !newsPost;
+  const { findPost, status } = useSiteContent();
+  const newsPost = view.name === "news" ? findPost(view.slug) : undefined;
+  const missingNews = view.name === "news" && Boolean(view.slug) && status !== "loading" && !newsPost;
 
   useEffect(() => {
     scrollToHashTarget(view.anchor);

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { assets } from "@/config/assets";
 import { newsArchiveAnchor } from "@/content/news";
-import { mobileDestinations, NAV_ITEMS, type MobileEntry, type NavItem } from "@/config/nav";
+import { mobileDestinations, navItems, type MobileEntry, type NavItem } from "@/config/nav";
 import { site } from "@/config/site";
 import { useHashView, viewHref } from "@/lib/hash-view";
+import { useSiteContent } from "@/lib/SiteContentProvider";
 import { cn } from "@/lib/utils";
 import { HashLink } from "./HashLink";
 
@@ -40,12 +41,14 @@ function entriesFor(
 export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
   const { t } = useTranslation();
   const { view } = useHashView();
+  const { posts } = useSiteContent();
+  const items = navItems(posts);
   const [sectionId, setSectionId] = useState<NavItem["id"] | null>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
   const branchRefs = useRef<Partial<Record<NavItem["id"], HTMLButtonElement | null>>>({});
   const opened = useRef(false);
-  const section = NAV_ITEMS.find((item) => item.id === sectionId) ?? null;
+  const section = items.find((item) => item.id === sectionId) ?? null;
   const here = viewHref(view);
 
   useEffect(() => {
@@ -110,12 +113,12 @@ export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: ()
   return (
     <div className="mnav__pane">
       <ul className="mnav__list">
-        {NAV_ITEMS.map((item) => (
+        {items.map((item) => (
           <li key={item.id}>
             <button
               ref={(node) => {
                 branchRefs.current[item.id] = node;
-                if (item.id === NAV_ITEMS[0]?.id) firstRef.current = node;
+                if (item.id === items[0]?.id) firstRef.current = node;
               }}
               type="button"
               className={cn("mnav__branch", item.views.includes(view.name) && "is-current")}

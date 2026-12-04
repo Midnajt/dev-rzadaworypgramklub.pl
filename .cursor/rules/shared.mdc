@@ -39,7 +39,7 @@ Wszystkie commity agenta idą na gałąź **`cursor-agent`** (baza `main`). Nie 
 
 # Aktualności
 
-Na stronę wchodzą tylko wpisy od 1 stycznia 2025. W `client/src/content/news.ts` tablica `newsPosts` ma pełne artykuły 2026, a `newsArchive` same tytuły z 2025. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
+Na stronę wchodzą tylko wpisy od 1 stycznia 2025. Pełne artykuły są w `client/public/content/news/news.json`, tytuły archiwum 2025 w `archive.json`. Galeria: `client/public/content/gallery/`. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
 
 # Raporty
 

@@ -43,10 +43,14 @@ npm run preview
 npm run lint
 ```
 
-`npm run build` = `tsc -b && vite build`. Wynik ląduje w `dist/` razem z `.htaccess`, `sitemap.xml` i `robots.txt`.
+`npm run build` = `tsc -b && vite build`. Wynik ląduje w `dist/` razem z `.htaccess`, `sitemap.xml`, `robots.txt` oraz folderem `content/` (galeria i aktualności).
+
+Galeria i aktualności nie siedzą w bundlu JS. Źródło na serwerze to `content/` (JSON + zdjęcia). Instrukcja dla osoby wgrywającej pliki na FTP, bez programowania, jedzie razem z pakietem jako `dist/README.md` (w repo: `client/public/README.md`).
 
 ## Publikacja
 
 Wgraj **zawartość** `dist/` (w tym `.htaccess`) do `public_html`. Nie wrzucaj `node_modules/`, `client/`, `.cursor/` ani `.env`.
+
+Po pierwszym wrzuceniu kolejne zdjęcia i wpisy dodaje się w `public_html/content/` — bez ponownego `npm run build`. Pełny wrzut `dist/` nadpisze ten folder, więc najpierw zgraj `content/` z FTP albo go pomiń.
 
 Podgląd na GitHub Pages buduje się z `main` przez `.github/workflows/deploy-pages.yml`.

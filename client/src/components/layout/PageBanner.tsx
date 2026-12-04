@@ -8,6 +8,8 @@ import {
 } from "react";
 import { assets, type BannerId } from "@/config/assets";
 import { useHashView, type HashView } from "@/lib/hash-view";
+import { newsImageUrl } from "@/lib/site-content";
+import { useSiteContent } from "@/lib/SiteContentProvider";
 
 type Shot = { src: string; position: string };
 
@@ -25,31 +27,19 @@ const position: Record<BannerId, string> = {
   contact: "center 70%",
   faq: "center 32%",
   news: "center 42%",
-  newsResults: "center 48%",
-  newsRecord: "center 28%",
-  newsNotice: "center 40%",
-  newsStatement: "center 42%",
-  newsOpening: "center 45%",
-  newsCall: "center 50%",
   notFound: "center 40%",
 };
 
-const newsBanner: Record<string, BannerId> = {
-  "wyniki-naboru-wnioskow-w-ramach-rzadowego-programu-klub-edycja-2026": "newsResults",
-  "mamy-rekord-w-ramach-rzadowego-programu-klub-edycja-2026-zlozono-az-9032-wnioski": "newsRecord",
-  "wazna-informacja-operatora-krajowego-rzadowego-programu-klub": "newsNotice",
-  "wazny-komunikat-krajowego-zrzeszenia-lzs-2": "newsStatement",
-  "dzisiaj-rusza-nabor-wnioskow-do-rzadowego-programu-klub": "newsOpening",
-  "nabor-wnioskow-program-klub-2026": "newsCall",
-};
-
-function bannerId(view: HashView): BannerId {
+function bannerShot(view: HashView, image: string | undefined, knownPost: boolean): Shot {
   if (view.name === "news") {
-    if (!view.slug) return "news";
-    return newsBanner[view.slug] ?? "notFound";
+    if (!view.slug) return { src: assets.banners.news, position: position.news };
+    if (image) return { src: newsImageUrl(image), position: position.news };
+    if (knownPost) return { src: assets.banners.news, position: position.news };
+    return { src: assets.banners.notFound, position: position.notFound };
   }
-  if (view.name === "home") return "news";
-  return view.name;
+  if (view.name === "home") return { src: assets.banners.news, position: position.news };
+  const id = view.name as BannerId;
+  return { src: assets.banners[id], position: position[id] };
 }
 
 function BannerPhoto({
@@ -116,9 +106,10 @@ function BannerPhoto({
 
 export function PageBanner() {
   const { view } = useHashView();
-  const id = bannerId(view);
-  const src = assets.banners[id];
-  const objectPosition = position[id];
+  const { findPost, status } = useSiteContent();
+  const post = view.name === "news" ? findPost(view.slug) : undefined;
+  const knownPost = Boolean(post) || status === "loading";
+  const { src, position: objectPosition } = bannerShot(view, post?.image, knownPost);
 
   const [stack, setStack] = useState<Shot[]>(() => {
     const current = { src, position: objectPosition };

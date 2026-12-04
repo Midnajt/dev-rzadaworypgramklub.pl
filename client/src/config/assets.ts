@@ -6,16 +6,10 @@ import bannerGalleryUrl from "../../../custom-assets/galeria/12.jpg?w=1600&witho
 import bannerBasicsUrl from "../../assets/banners/basics.jpg?url";
 import bannerDownloadsUrl from "../../assets/banners/do-pobrania.jpg?url";
 import bannerFaqUrl from "../../assets/banners/faq.jpg?url";
-import bannerNewsNoticeUrl from "../../assets/banners/informacja-operatora.jpg?url";
-import bannerNewsStatementUrl from "../../assets/banners/komunikat-lzs.jpg?url";
 import bannerContactUrl from "../../assets/banners/kontakt.jpg?url";
-import bannerNewsCallUrl from "../../assets/banners/nabor-2026.jpg?url";
 import bannerNotFoundUrl from "../../assets/banners/nie-znaleziono.jpg?url";
 import bannerNewsUrl from "../../assets/banners/aktualnosci.jpg?url";
 import bannerRegulationsUrl from "../../assets/banners/regulamin.jpg?url";
-import bannerNewsRecordUrl from "../../assets/banners/rekord-wnioskow.jpg?url";
-import bannerNewsOpeningUrl from "../../assets/banners/start-naboru.jpg?url";
-import bannerNewsResultsUrl from "../../assets/banners/wyniki-naboru.jpg?url";
 import galleryAcrobaticsUrl from "../../assets/gallery/akrobatyka.jpg?url";
 import galleryBmxUrl from "../../assets/gallery/bmx.jpg?url";
 import galleryBoxingUrl from "../../assets/gallery/boks.jpg?url";
@@ -48,12 +42,6 @@ export const assets = {
     contact: bannerContactUrl,
     faq: bannerFaqUrl,
     news: bannerNewsUrl,
-    newsResults: bannerNewsResultsUrl,
-    newsRecord: bannerNewsRecordUrl,
-    newsNotice: bannerNewsNoticeUrl,
-    newsStatement: bannerNewsStatementUrl,
-    newsOpening: bannerNewsOpeningUrl,
-    newsCall: bannerNewsCallUrl,
     notFound: bannerNotFoundUrl,
   },
   gallery: {

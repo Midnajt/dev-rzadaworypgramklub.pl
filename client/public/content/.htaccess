@@ -1,0 +1,4 @@
+# Treść z FTP ma być widoczna od razu po podmianie pliku o tej samej nazwie.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache, must-revalidate"
+</IfModule>
