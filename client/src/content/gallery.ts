@@ -1,5 +1,7 @@
 import type { Photo } from "react-photo-album";
 
+import { galleryAlt } from "@/content/gallery-alt";
+
 type Picture = {
   img: { src: string; w: number; h: number };
 };
@@ -10,34 +12,28 @@ const pictures = import.meta.glob<Picture>("../../../custom-assets/galeria/*.{jp
   eager: true,
 });
 
-const sports: Record<string, string> = {
-  "pilka-nozna": "Piłka nożna",
-  zeglarstwo: "Żeglarstwo",
-  taekwondo: "Taekwondo",
-  tenis: "Tenis ziemny",
-  koszykowka: "Koszykówka",
-  boks: "Boks",
-  gokart: "Gokart",
-  futsal: "Futsal",
-  gimnastyka: "Gimnastyka",
-  "narty-wodne": "Narty wodne",
-  narty: "Narciarstwo",
-  bmx: "BMX",
-  deskorolka: "Deskorolka",
-};
-
-function sportName(file: string): string {
-  const stem = file.replace(/\.[^.]+$/, "").replace(/-\d+$/, "");
-  return sports[stem] ?? stem;
+function galleryOrder(file: string): number {
+  const stem = file.replace(/\.[^.]+$/, "");
+  const n = Number.parseInt(stem, 10);
+  return Number.isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
 }
 
-/** Photos from custom-assets/galeria, resized by vite-imagetools. The program logo is not a photo. */
+function altFor(file: string): string {
+  const stem = file.replace(/\.[^.]+$/, "");
+  return galleryAlt[stem] ?? stem;
+}
+
+/** Photos from custom-assets/galeria (`01.jpg` …), resized by vite-imagetools. The program logo is not a photo. */
 export const galleryPhotos: Photo[] = Object.entries(pictures)
   .filter(([path]) => !path.endsWith("rzadowy-program-klub-logo.png"))
-  .sort(([a], [b]) => a.localeCompare(b, "pl"))
+  .sort(([a], [b]) => {
+    const fa = a.split("/").pop() ?? a;
+    const fb = b.split("/").pop() ?? b;
+    return galleryOrder(fa) - galleryOrder(fb);
+  })
   .map(([path, picture]) => {
     const file = path.split("/").pop() ?? path;
-    const alt = sportName(file);
+    const alt = altFor(file);
     return {
       key: file,
       src: picture.img.src,
