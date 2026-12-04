@@ -4,16 +4,26 @@ import { RowsPhotoAlbum } from "react-photo-album";
 import Lightbox from "yet-another-react-lightbox";
 import { Reveal } from "@/components/motion/Reveal";
 import { PageFrame } from "@/components/layout/PageBanner";
-import { galleryPhotos } from "@/content/gallery";
+import { useSiteContent } from "@/lib/SiteContentProvider";
 import "react-photo-album/rows.css";
 import "yet-another-react-lightbox/styles.css";
 
 export function GalleryPage() {
   const { t } = useTranslation();
+  const { photos, status, photosReady } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const reduce =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const message =
+    photos.length > 0
+      ? null
+      : status === "loading" || !photosReady
+        ? t("content.loading")
+        : status === "error"
+          ? t("content.loadError")
+          : t("gallery.empty");
 
   return (
     <PageFrame>
@@ -26,23 +36,26 @@ export function GalleryPage() {
       </section>
       <section className="section">
         <div className="container gallery-album">
-          <RowsPhotoAlbum
-            photos={galleryPhotos}
-            targetRowHeight={240}
-            spacing={(width) => (width < 600 ? 8 : 12)}
-            componentsProps={{ container: { "aria-label": t("gallery.lightbox") } }}
-            onClick={({ index: photoIndex }) => {
-              setIndex(photoIndex);
-              setOpen(true);
-            }}
-          />
+          {message ? <p className="content-status">{message}</p> : null}
+          {photos.length > 0 ? (
+            <RowsPhotoAlbum
+              photos={photos}
+              targetRowHeight={240}
+              spacing={(width) => (width < 600 ? 8 : 12)}
+              componentsProps={{ container: { "aria-label": t("gallery.lightbox") } }}
+              onClick={({ index: photoIndex }) => {
+                setIndex(photoIndex);
+                setOpen(true);
+              }}
+            />
+          ) : null}
         </div>
       </section>
       <Lightbox
         open={open}
         close={() => setOpen(false)}
         index={index}
-        slides={galleryPhotos}
+        slides={photos}
         className="gallery-lightbox"
         controller={{ closeOnBackdropClick: true }}
         carousel={{ imageFit: "contain" }}

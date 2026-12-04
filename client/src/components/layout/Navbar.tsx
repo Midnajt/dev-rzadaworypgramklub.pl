@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NAV_ITEMS } from "@/config/nav";
+import { navItems } from "@/config/nav";
 import { assets } from "@/config/assets";
 import { site } from "@/config/site";
 import { useHashView } from "@/lib/hash-view";
+import { useSiteContent } from "@/lib/SiteContentProvider";
 import { useNarrowHeader } from "@/lib/use-media";
 import { cn } from "@/lib/utils";
 import { HashLink } from "./HashLink";
@@ -13,6 +14,8 @@ import { MobileMenu } from "./MobileMenu";
 export function Navbar() {
   const { t } = useTranslation();
   const { view } = useHashView();
+  const { posts } = useSiteContent();
+  const items = navItems(posts);
   const rootRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const narrow = useNarrowHeader();
@@ -146,7 +149,7 @@ export function Navbar() {
             <MobileMenu open={mobileOpen} onNavigate={closeAll} />
           ) : (
             <ul className="nav__list">
-              {NAV_ITEMS.map((item) => (
+              {items.map((item) => (
                 <li
                   key={item.id}
                   className={cn("nav__item", megaId === item.id && "is-open")}

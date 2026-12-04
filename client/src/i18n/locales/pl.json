@@ -155,7 +155,12 @@
     "lead": "Komunikaty Operatora Krajowego — edycja 2026 w całości, rok 2025 jako archiwum tytułów.",
     "back": "Wróć do listy aktualności",
     "archiveTitle": "Archiwum",
-    "archiveLead": "Wpisy z 2025 roku."
+    "archiveLead": "Wpisy z 2025 roku.",
+    "empty": "Brak aktualności."
+  },
+  "content": {
+    "loading": "Wczytywanie treści…",
+    "loadError": "Nie udało się wczytać treści. Sprawdź pliki w folderze content i odśwież stronę."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -224,7 +229,8 @@
     "next": "Następne zdjęcie",
     "slide": "Zdjęcie",
     "lightbox": "Galeria zdjęć",
-    "counter": "{index} z {total}"
+    "counter": "{index} z {total}",
+    "empty": "Galeria jest pusta."
   },
   "downloads": {
     "eyebrow": "Materiały",

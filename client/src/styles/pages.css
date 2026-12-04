@@ -378,6 +378,11 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.content-status {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
 .gallery-album .react-photo-album--image {
   border-radius: var(--radius-md);
 }

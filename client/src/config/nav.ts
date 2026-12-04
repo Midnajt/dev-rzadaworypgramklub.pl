@@ -1,4 +1,4 @@
-import { newsArchiveAnchor, newsPostAnchor, newsPosts } from "@/content/news";
+import { newsArchiveAnchor, newsPostAnchor, type NewsPost } from "@/content/news";
 import { faqCategories } from "@/content/faq";
 import type { ViewName } from "@/lib/hash-view";
 
@@ -34,9 +34,7 @@ export type MobileEntry = {
   href: string;
 };
 
-const latestNews = newsPosts.slice(0, 4);
-
-export const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS_BASE: NavItem[] = [
   {
     id: "home",
     labelKey: "nav.home",
@@ -95,11 +93,6 @@ export const NAV_ITEMS: NavItem[] = [
         links: [{ id: "archive", label: "", href: `#/aktualnosci/${newsArchiveAnchor}` }],
       },
     ],
-    detailLinks: latestNews.map((post) => ({
-      id: post.slug,
-      label: post.title,
-      href: `#/aktualnosci/${post.slug}/${newsPostAnchor}`,
-    })),
   },
   {
     id: "faq",
@@ -133,13 +126,27 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+export function navItems(posts: NewsPost[]): NavItem[] {
+  return NAV_ITEMS_BASE.map((item) => {
+    if (item.id !== "news") return item;
+    return {
+      ...item,
+      detailLinks: posts.slice(0, 4).map((post) => ({
+        id: post.slug,
+        label: post.title,
+        href: `#/aktualnosci/${post.slug}/${newsPostAnchor}`,
+      })),
+    };
+  });
+}
+
 /** Phone drawer: each row opens a page. Desktop still uses the two-column topics above. */
 export function mobileDestinations(item: NavItem): MobileEntry[] {
   if (item.id === "news") {
-    return latestNews.map((post) => ({
-      id: post.slug,
-      label: post.title,
-      href: `#/aktualnosci/${post.slug}/${newsPostAnchor}`,
+    return (item.detailLinks ?? []).map((link) => ({
+      id: link.id,
+      label: link.label,
+      href: link.href,
     }));
   }
 

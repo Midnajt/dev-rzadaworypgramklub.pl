@@ -39,7 +39,7 @@ Wszystkie commity agenta idą na gałąź **`cursor-agent`** (baza `main`). Nie 
 
 # Aktualności
 
-Na stronę wchodzą tylko wpisy od 1 stycznia 2025. W `client/src/content/news.ts` tablica `newsPosts` ma pełne artykuły 2026, a `newsArchive` same tytuły z 2025. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
+Na stronę wchodzą tylko wpisy od 1 stycznia 2025. Pełne artykuły są w `client/public/content/news/news.json`, tytuły archiwum 2025 w `archive.json`. Galeria: `client/public/content/gallery/`. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
 
 # Raporty
 
@@ -291,6 +291,10 @@ Poniżej 761 px kontakt w stopce schodzi pod rząd znaków: menu zostaje u góry
 Zdjęcia w `custom-assets/galeria/` mają nazwy `01.jpg` … `32.*`; kolejność na `#/galeria` wynika z numeru w nazwie, a opisy `alt` siedzą w `client/src/content/gallery-alt.ts`.
 Kolejność odpowiada dotychczasowej siatce (pierwsze zdjęcie to dawniej `bmx-1.jpg`, baner podstrony to `12.jpg`).
 Na FTP nic nie poszło. Szczegóły: `.cursor/reports/galeria_numeracja_20261204.md`.
+
+Galeria i aktualności wychodzą z bundla do `client/public/content/` (JSON + JPEG max. 1600 px) i po `npm run build` lądują w `dist/content/`. Strona wczytuje je w runtime, więc po wrzuceniu na FTP można dodawać zdjęcia i wpisy bez nowego buildu; instrukcja jest w `dist/README.md`.
+Na stronę nadal wchodzą tylko daty od 2025-01-01; karuzela na głównej i banery FAQ/regulaminu zostają w bundlu.
+Sprawdzone na localhost:5173 (32 zdjęcia, lightbox, 6 wpisów, mega-menu, 390 px). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/content_ftp_20261204.md`.
 
 Użytkownik ustalił jedną gałąź roboczą agenta: `cursor-agent` (bez nowych `cursor/…` na każde zadanie). Zapis w `AGENTS.md` i sekcji „Git (Cursor Agent)” w tym pliku.
 Kolejne zlecenia to commity na `cursor-agent` i jeden PR do `main`, o ile nie poprosi inaczej.
