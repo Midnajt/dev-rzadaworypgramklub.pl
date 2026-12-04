@@ -287,8 +287,6 @@ W stopce nawigacja jest przy lewej krawędzi kontenera, a infolinia, e-mail i Fa
 Znaki w stopce idą od lewej: „Operatorem programu jest” z logo LZS, logotyp MSiT, znak programu, a cały rząd jest wyśrodkowany. Przy 390 px operator zostaje na środku pierwszego wiersza, a dwa logotypy schodzą niżej i też są na środku, bez poziomego scrolla. Sprawdzone na localhost:5174 przy 880 i 390 px; na FTP nic nie poszło, szczegóły w `.cursor/reports/stopka_znaki_srodek_20261202.md`.
 
 Poniżej 761 px kontakt w stopce schodzi pod rząd znaków: menu zostaje u góry, potem logotypy, na końcu infolinia. Na szerszym oknie menu i kontakt zostają w jednym rzędzie, a znaki pod nimi. Sprawdzone na localhost:5174 przy 390 i 880 px; na FTP nic nie poszło, szczegóły w `.cursor/reports/stopka_kontakt_pod_znakami_20261202.md`.
-<<<<<<< Updated upstream
-=======
 
 Zdjęcia w `custom-assets/galeria/` mają nazwy `01.jpg` … `32.*`; kolejność na `#/galeria` wynika z numeru w nazwie, a opisy `alt` siedzą w `client/src/content/gallery-alt.ts`.
 Kolejność odpowiada dotychczasowej siatce (pierwsze zdjęcie to dawniej `bmx-1.jpg`, baner podstrony to `12.jpg`).
@@ -297,4 +295,3 @@ Na FTP nic nie poszło. Szczegóły: `.cursor/reports/galeria_numeracja_20261204
 Użytkownik ustalił jedną gałąź roboczą agenta: `cursor-agent` (bez nowych `cursor/…` na każde zadanie). Zapis w `AGENTS.md` i sekcji „Git (Cursor Agent)” w tym pliku.
 Kolejne zlecenia to commity na `cursor-agent` i jeden PR do `main`, o ile nie poprosi inaczej.
 Na FTP nic nie poszło. Szczegóły: `.cursor/reports/cursor_agent_branch_20261204.md`.
->>>>>>> Stashed changes
