@@ -1,24 +1,38 @@
 # Zestaw LZS (lzs.pl)
 
-Gotowiec do nowego projektu **lzs.pl** na tym samym stacku co rzadowyprogramklub.pl. Nie jest częścią działającej strony — nic tu nie podpina się do `client/` ani do FTP.
+Gotowiec i **prompt na wieczór** do nowej strony Krajowego Zrzeszenia LZS. Nie jest częścią działającego rzadowyprogramklub.pl — nic tu nie podpina się do `client/` ani do FTP.
+
+## Wieczorem
+
+1. Otwórz nowe czaty / nowe repo.
+2. Wklej w całości [`INSTRUKCJA.md`](INSTRUKCJA.md).
+3. Dołącz ten folder `LZS/` (zasady, paleta, mapa stron, logo, opis paska).
+4. Agent stawia szkieletem Vite według punktów z instrukcji. Tutaj **nie ma** `package.json`.
+
+Opcjonalnie otwórz [`podglad-kolorow.html`](podglad-kolorow.html) w przeglądarce, żeby zobaczyć zieleń `#417212`.
 
 ## Co jest w środku
 
 | Ścieżka | Po co |
 | --- | --- |
-| `rules/*.mdc` | Zasady Cursor (dobre praktyki). Skopiuj do `.cursor/rules/` nowego repo. |
-| `pasek-dostepnosci.md` | Szczegółowy opis pływającego menu (dostępność + Facebook). Wklej do promptu, gdy będziesz ten pasek stawiać. |
-| `logos/` | Znak LZS i favicony z niego. |
+| `INSTRUKCJA.md` | Prompt w punktach — wklej do chatu |
+| `kolory.md` | Paleta zmierzona na żywej lzs.pl |
+| `strony.md` | Mapa menu i bloków strony głównej |
+| `podglad-kolorow.html` | Statyczne próbki hex |
+| `podglad/lzs-pl-homepage.png` | Zrzut produkcji (kontekst, nie UI) |
+| `rules/*.mdc` | Zasady Cursor — skopiuj do `.cursor/rules/` nowego repo |
+| `pasek-dostepnosci.md` | Opis pływającego menu (dostępność + Facebook) |
+| `logos/` | Znak LZS i favicony |
 
 ## Jak użyć zasad
 
-1. Skopiuj **zawartość** `rules/` do `.cursor/rules/` nowego projektu (nie cały ten folder `LZS/`).
-2. Uzupełnij TODO w `shared.mdc` (jedno zdanie: czym jest lzs.pl) i paletę w `theme.mdc`, jeśli brand się różni.
-3. Gdy agent ma zbudować pasek dostępności, dołącz `pasek-dostepnosci.md` jako kontekst. Twarde reguły paska są też w `rules/frontend.mdc`.
-4. Kod źródłowy paska **nie jest** w tym zestawie. Przy implementacji bierz pliki z repo rzadowyprogramklub.pl (ścieżki są w `pasek-dostepnosci.md`).
+1. Skopiuj **zawartość** `rules/` do `.cursor/rules/` nowego projektu.
+2. Paleta jest w `theme.mdc` i `kolory.md` (zieleń, nie czerwień Programu KLUB).
+3. Gdy agent stawia pasek dostępności, dołącz `pasek-dostepnosci.md`. Twarde reguły są w `rules/frontend.mdc`.
+4. Kod źródłowy paska bierz z repo rzadowyprogramklub.pl (ścieżki w `pasek-dostepnosci.md`), podmień kolory na tokeny z `kolory.md`.
 
 ## Czego tu nie ma
 
-- Znaku Programu KLUB, logotypu MSiT ani AddPattern.
-- Kopii komponentów React / CSS.
-- Dziennika sesji tamtej strony.
+- Szkieletu npm / Vite (to stawia sesja z `INSTRUKCJA.md`).
+- Znaku Programu KLUB, MSiT i AddPattern.
+- Treści WordPressa 1:1.

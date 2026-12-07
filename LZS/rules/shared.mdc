@@ -43,6 +43,6 @@ Każdy raport: `.cursor/reports/temat_YYYYMMDD.md`.
 
 # Ostatnie zadania
 
-Zestaw startowy skopiowany z rzadowyprogramklub.pl: Vite 8, React 19, TypeScript strict, Tailwind v4, shadcn (New York), i18next tylko PL, nawigacja hash, publikacja przez FTP.
-Pływający pasek dostępności i Facebook: zasady w `frontend.mdc`, pełny opis do promptu w `LZS/pasek-dostepnosci.md` (w zestawie, nie w tym repo po skopiowaniu — przenieś obok `.cursor/` albo do `docs/`).
-Logotypy LZS: `LZS/logos/` w zestawie startowym.
+Zestaw startowy z rzadowyprogramklub.pl: Vite 8, React 19, TypeScript strict, Tailwind v4, shadcn (New York), i18next tylko PL, hash, FTP.
+Paleta z żywej lzs.pl: akcent `#417212`, miękka zieleń `#26a82d`, belka biała, stopka czarna — `kolory.md` i `theme.mdc`.
+Wieczorny start: wklej `INSTRUKCJA.md` + cały folder zestawu; nie stawiaj npm wewnątrz zestawu.
