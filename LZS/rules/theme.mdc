@@ -1,0 +1,25 @@
+---
+description: Kolory, fakty i treści
+globs: client/src/config/**
+alwaysApply: false
+---
+
+# Motyw i treść
+
+- Kolory i fonty zmieniaj w **dwóch** miejscach: `theme.ts` oraz `:root` w `index.css`.
+- Nie rozrzucaj hexów w komponentach.
+- Fakty (nazwa, URL, adres, linki, Facebook) — `site.ts`, interpolacja w i18n (`{{name}}`).
+- Zdjęcia: `assets.ts` + `client/assets/ASSETS.md`. Kadr: `objectPosition` gdy potrzeba.
+- `color-scheme: only light` na `:root`, żeby przeglądarka nie przyciemniała jasnej strony sama.
+
+# Paleta startowa
+
+Punkt wyjścia z rzadowyprogramklub.pl — **TODO: potwierdź brand lzs.pl** przed rozrzuceniem w UI.
+
+- Akcent: `#c8102e` (`--color-accent`)
+- Granat: `#0f2341` (`--color-navy`) — tekst, stopka, przycisk dostępności
+- Biel: `#ffffff`
+- Facebook: `#1877f2` / hover `#0d65d9`
+- Krój: `--font-display` = `--font-body` (`"Segoe UI", system-ui, sans-serif`). Bez Georgii.
+
+Znak LZS: pliki w zestawie `LZS/logos/` (opis w `LOGOS.md`).
