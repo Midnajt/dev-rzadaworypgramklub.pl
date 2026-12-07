@@ -299,3 +299,7 @@ Sprawdzone na localhost:5173 (32 zdjęcia, lightbox, 6 wpisów, mega-menu, 390 p
 Użytkownik ustalił jedną gałąź roboczą agenta: `cursor-agent` (bez nowych `cursor/…` na każde zadanie). Zapis w `AGENTS.md` i sekcji „Git (Cursor Agent)” w tym pliku.
 Kolejne zlecenia to commity na `cursor-agent` i jeden PR do `main`, o ile nie poprosi inaczej.
 Na FTP nic nie poszło. Szczegóły: `.cursor/reports/cursor_agent_branch_20261204.md`.
+
+W zestawie `LZS/` jest zapis, że nowy projekt lzs.pl ma publiczne repozytorium GitHub `dev-lzs.pl` (konto Midnajt) i podgląd na GitHub Pages (`https://midnajt.github.io/dev-lzs.pl/`), żeby dało się pokazać stronę klientom w trakcie prac.
+Workflow bierze wzór z `.github/workflows/deploy-pages.yml` Programu KLUB: build z `VITE_BASE=/dev-lzs.pl/`, puste `dist/.nojekyll`, źródło Pages to GitHub Actions, odświeżenie po wejściu na `main`; FTP zostaje produkcją i tylko po zgodzie.
+Na FTP nic nie poszło i repozytorium nie było zakładane — to tylko dokumenty zestawu. Szczegóły: `.cursor/reports/lzs_github_pages_20261207.md`.
