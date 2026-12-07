@@ -34,5 +34,5 @@ Pływające menu przy prawej krawędzi: ikona Facebooka + przycisk „Narzędzia
 - Otwarta szuflada mobilna (`#root:has(.nav.is-open)`) ukrywa Facebooka i slajd (`visibility: hidden; pointer-events: none`).
 - `prefers-reduced-motion: reduce` — bez animacji slajdu.
 - Teksty narzędzi wyłącznie z locale (`a11y.*`). Przycisk ma `sr-only` („Otwórz / Zamknij pasek narzędzi”).
-- Wygląd: przycisk i tytuł panelu granat `#0f2341` z czerwoną kreską `#c8102e` u dołu; Facebook `#1877f2`. Włączona pozycja: granatowa ikona, czerwona kreska z lewej. W wysokim kontraście pasek zostaje granatowy i biały; linki strony `#ffff40` na czarnym.
+- Wygląd: przycisk i tytuł panelu zieleń `#417212` z kreską `#2e5410` u dołu; Facebook `#1877f2`. Włączona pozycja: zielona ikona, kreska akcentu z lewej. W wysokim kontraście pasek zostaje zielony i biały; linki strony `#ffff40` na czarnym. Nie używaj granatu ani czerwieni Programu KLUB.
 - Nie dokładaj drugiego paska LZS obok Facebooka i dostępności — na tamtej stronie znak LZS zszedł z tego rzędu.
