@@ -272,6 +272,15 @@
     "readable": "Czytelna czcionka",
     "reset": "Resetuj"
   },
+  "logoSwitch": {
+    "open": "Otwórz ustawienia logo",
+    "close": "Zamknij ustawienia logo",
+    "title": "Logo LZS",
+    "on": "Włącz",
+    "off": "Wyłącz",
+    "size": "Rozmiar",
+    "sizeOption": "{{percent}}%"
+  },
   "footer": {
     "nav": "Nawigacja w stopce",
     "copy": "© {{year}} {{name}}",

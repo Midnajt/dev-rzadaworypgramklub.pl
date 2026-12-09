@@ -303,3 +303,11 @@ Na FTP nic nie poszło. Szczegóły: `.cursor/reports/cursor_agent_branch_202612
 W zestawie `LZS/` jest zapis, że nowy projekt lzs.pl ma publiczne repozytorium GitHub `dev-lzs.pl` (konto Midnajt) i podgląd na GitHub Pages (`https://midnajt.github.io/dev-lzs.pl/`), żeby dało się pokazać stronę klientom w trakcie prac.
 Workflow bierze wzór z `.github/workflows/deploy-pages.yml` Programu KLUB: build z `VITE_BASE=/dev-lzs.pl/`, puste `dist/.nojekyll`, źródło Pages to GitHub Actions, odświeżenie po wejściu na `main`; FTP zostaje produkcją i tylko po zgodzie.
 Na FTP nic nie poszło i repozytorium nie było zakładane — to tylko dokumenty zestawu. Szczegóły: `.cursor/reports/lzs_github_pages_20261207.md`.
+
+Znak programu w nagłówku urósł (przy oknie około 772 px z 95×84 px do 136×120 px), a obok niego stoi okrągłe logo LZS, które włącza i wyłącza granatowy przycisk </> nad ikoną Facebooka.
+Wybór zostaje w localStorage (`header-lzs-logo`); domyślnie znak jest włączony, a belka rośnie razem z logo. Przy 390 px hamburger nie nachodzi na znaki, a otwarta szuflada chowa ten przycisk razem z Facebookiem.
+Na FTP nic nie poszło. Szczegóły: `.cursor/reports/logo_lzs_naglowek_20261209.md`.
+
+W panelu logo nad Facebookiem jest drugi rząd „Rozmiar” z przyciskami 100%, 105%, 110% i 115%; 100% to dotychczasowa wielkość znaku programu i okrągłego LZS, a kolejne mnożą oba o 5 punktów procentowych i podnoszą belkę.
+Wybór zostaje w localStorage (`header-logo-scale`); stopka się nie zmienia, a przy otwartym panelu Facebook i dostępność zjeżdżają o wysokość drugiego rzędu.
+Sprawdzone na localhost:5173 (1185 px i 390 px, wyłączenie LZS, odświeżenie przy 115%). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/rozmiar_logo_20261209.md`.

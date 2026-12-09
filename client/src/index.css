@@ -45,9 +45,14 @@
   --radius-lg: 1.25rem;
 
   --shadow-soft: 0 18px 50px rgba(29, 35, 43, 0.08);
-  --nav-logo-h: 5.25rem;
-  --header-h: 6.25rem;
+  --nav-logo-scale: 1;
+  --nav-logo-h: calc(clamp(7.5rem, 10vw, 9rem) * var(--nav-logo-scale));
+  --header-h: calc(var(--nav-logo-h) + 1rem);
   --chrome-h: var(--header-h);
+  --logo-switch-extra: 0px;
+  --edge-btn: 52px;
+  --edge-gap: 8px;
+  --edge-offset: 12px;
   --container: min(1120px, calc(100% - 2.5rem));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration: 0.45s;
@@ -55,4 +60,14 @@
 
 html {
   scroll-padding-top: var(--chrome-h);
+}
+
+@media (max-width: 420px) {
+  :root {
+    --nav-logo-h: calc(6rem * var(--nav-logo-scale));
+  }
+}
+
+html:has(.logo-switch.is-open) {
+  --logo-switch-extra: var(--edge-btn);
 }

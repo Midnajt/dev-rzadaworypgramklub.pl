@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { navItems } from "@/config/nav";
 import { assets } from "@/config/assets";
 import { site } from "@/config/site";
+import { useHeaderLzs } from "@/lib/header-lzs";
 import { useHashView } from "@/lib/hash-view";
 import { useSiteContent } from "@/lib/SiteContentProvider";
 import { useNarrowHeader } from "@/lib/use-media";
@@ -13,6 +14,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const { t } = useTranslation();
+  const showLzs = useHeaderLzs();
   const { view } = useHashView();
   const { posts } = useSiteContent();
   const items = navItems(posts);
@@ -141,9 +143,22 @@ export function Navbar() {
     >
       {!narrow && megaId ? <MegaPointer /> : null}
       <div className="site-header__inner">
-        <HashLink className="logo" to="#" aria-label={t("nav.logo")} onClick={closeAll}>
-          <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
-        </HashLink>
+        <div className="logo-lockup">
+          <HashLink className="logo" to="#" aria-label={t("nav.logo")} onClick={closeAll}>
+            <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
+          </HashLink>
+          {showLzs ? (
+            <a
+              className="logo-lockup__lzs"
+              href={site.lzs}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={t("footer.lzsLogoLabel", { org: site.address.org })}
+            >
+              <img src={assets.logo} alt="" width={192} height={192} />
+            </a>
+          ) : null}
+        </div>
         <nav className={cn("nav", narrow && mobileOpen && "is-open")} id="site-nav" aria-label={t("nav.main")}>
           {narrow ? (
             <MobileMenu open={mobileOpen} onNavigate={closeAll} />
@@ -171,30 +186,27 @@ export function Navbar() {
             </ul>
           )}
         </nav>
-        <a
-          className="nav-login"
-          href={site.amodit}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {t("nav.login")}
-        </a>
-        <button
-          ref={toggleRef}
-          className="nav-toggle"
-          type="button"
-          aria-expanded={mobileOpen}
-          aria-controls="site-nav"
-          aria-label={t(mobileOpen ? "nav.closeMenu" : "nav.openMenu")}
-          onClick={() => {
-            setMegaId(null);
-            setMobileOpen((v) => !v);
-          }}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <div className="header-end">
+          <a className="nav-login" href={site.amodit} rel="noopener noreferrer" target="_blank">
+            {t("nav.login")}
+          </a>
+          <button
+            ref={toggleRef}
+            className="nav-toggle"
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="site-nav"
+            aria-label={t(mobileOpen ? "nav.closeMenu" : "nav.openMenu")}
+            onClick={() => {
+              setMegaId(null);
+              setMobileOpen((v) => !v);
+            }}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
   );
