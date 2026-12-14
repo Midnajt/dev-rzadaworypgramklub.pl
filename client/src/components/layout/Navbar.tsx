@@ -147,17 +147,6 @@ export function Navbar() {
           <HashLink className="logo" to="#" aria-label={t("nav.logo")} onClick={closeAll}>
             <img className="logo__img" src={assets.programLogo} alt={t("nav.logoAlt")} width={490} height={433} />
           </HashLink>
-          {showLzs ? (
-            <a
-              className="logo-lockup__lzs"
-              href={site.lzs}
-              rel="noopener noreferrer"
-              target="_blank"
-              aria-label={t("footer.lzsLogoLabel", { org: site.address.org })}
-            >
-              <img src={assets.logo} alt="" width={192} height={192} />
-            </a>
-          ) : null}
         </div>
         <nav className={cn("nav", narrow && mobileOpen && "is-open")} id="site-nav" aria-label={t("nav.main")}>
           {narrow ? (
@@ -187,9 +176,22 @@ export function Navbar() {
           )}
         </nav>
         <div className="header-end">
-          <a className="nav-login" href={site.amodit} rel="noopener noreferrer" target="_blank">
-            {t("nav.login")}
-          </a>
+          <div className="header-pill">
+            <a className="nav-login" href={site.amodit} rel="noopener noreferrer" target="_blank">
+              {t("nav.login")}
+            </a>
+            {showLzs ? (
+              <a
+                className="logo-lockup__lzs"
+                href={site.lzs}
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label={t("footer.lzsLogoLabel", { org: site.address.org })}
+              >
+                <img src={assets.logo} alt="" width={192} height={192} />
+              </a>
+            ) : null}
+          </div>
           <button
             ref={toggleRef}
             className="nav-toggle"

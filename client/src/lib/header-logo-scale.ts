@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react";
 
 const KEY = "header-logo-scale";
 
-/** Current size, then three steps of +5%. */
-export const LOGO_SCALE_STEPS = [1, 1.05, 1.1, 1.15] as const;
+/** Current size, then three steps of −5%. */
+export const LOGO_SCALE_STEPS = [1, 0.95, 0.9, 0.85] as const;
 
 export type LogoScaleStep = 0 | 1 | 2 | 3;
 

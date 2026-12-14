@@ -311,3 +311,19 @@ Na FTP nic nie poszło. Szczegóły: `.cursor/reports/logo_lzs_naglowek_20261209
 W panelu logo nad Facebookiem jest drugi rząd „Rozmiar” z przyciskami 100%, 105%, 110% i 115%; 100% to dotychczasowa wielkość znaku programu i okrągłego LZS, a kolejne mnożą oba o 5 punktów procentowych i podnoszą belkę.
 Wybór zostaje w localStorage (`header-logo-scale`); stopka się nie zmienia, a przy otwartym panelu Facebook i dostępność zjeżdżają o wysokość drugiego rzędu.
 Sprawdzone na localhost:5173 (1185 px i 390 px, wyłączenie LZS, odświeżenie przy 115%). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/rozmiar_logo_20261209.md`.
+
+Okrągłe logo LZS zeszło z lewej strony znaku programu i stoi w belce po prawej od „Zaloguj się”; na telefonie, gdzie napis logowania jest w szufladzie, zostaje przy hamburgerze.
+Nagłówek na filmie to „Program KLUB” — słowo „Rządowy” zeszło z `hero.title` w `pl.json`.
+Sprawdzone na localhost:5173 (okno 1229 px: logo left 1071 przy napisie right 1059, biała belka po przewinięciu; 390 px bez poziomego scrolla). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/logo_lzs_prawo_tytul_20261214.md`.
+
+„Zaloguj się” i okrągłe logo LZS siedzą w jednym `header-pill`: boki są półkolem (`border-radius: 999px`), a nad filmem tło to biały `rgba(255, 255, 255, 0.18)`.
+Na białej belce (po przewinięciu i na podstronach) ta sama pigułka ma jasny granat `rgba(15, 35, 65, 0.06)`, bo białe tło na białej belce znika; hamburger zostaje poza pigułką.
+Sprawdzone na localhost:5173 (1229 px: pigułka 224×105, left 943; po scrollu ten sam kształt; 390 px: pigułka 81×81 przy hamburgerze, bez poziomego scrolla). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/header_pill_20261214.md`.
+
+Lista operatorów wojewódzkich nie jest już zwijana: `details` z plusem zeszło, a 16 numerów jest od razu w `div.home-operators` pod nagłówkiem.
+Ten sam blok jest na stronie głównej i na `#/kontakt`. Znak plus/minus zszedł, bo nie ma czego zwijać.
+Sprawdzone na localhost:5173 (16 pozycji od Dolnośląskiego do Zachodniopomorskiego, wysokość listy 841 px; kontakt tak samo; 390 px szerokość 350 px, bez poziomego scrolla). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/operatorzy_zawsze_otwarci_20261214.md`.
+
+Rząd „Rozmiar” w panelu logo ma przyciski 100%, 95%, 90% i 85%: 100% zostaje dotychczasową wielkością znaku programu i okrągłego LZS, a kolejne kroki mnożą `--nav-logo-h` przez 0,95, 0,9 i 0,85, więc oba znaki i belka maleją razem.
+Wybór nadal siedzi w `localStorage` (`header-logo-scale`); stopka się nie zmienia, a „Włącz” i „Wyłącz” przy LZS działają niezależnie.
+Sprawdzone na localhost:5173 (okno 1229 px: 100% to 139×123 i 96×96, 85% to 118×105 i 82×82; 390 px: LZS kończy się 16 px przed hamburgerem; `#/regulamin` ma padding równy belce). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/rozmiar_logo_pomniejszanie_20261214.md`.

@@ -64,8 +64,8 @@ export function ContactPanel({ showEyebrow = true, titleId, leadId }: ContactPan
           </article>
         </Reveal>
       </div>
-      <details className="home-operators">
-        <summary>{t("contact.voivodeshipTitle")}</summary>
+      <div className="home-operators">
+        <h3 className="home-operators__title">{t("contact.voivodeshipTitle")}</h3>
         <ul className="helpline-list">
           {voivodeshipHelplines.map((line) => (
             <li key={line.id}>
@@ -74,7 +74,7 @@ export function ContactPanel({ showEyebrow = true, titleId, leadId }: ContactPan
             </li>
           ))}
         </ul>
-      </details>
+      </div>
     </div>
   );
 }

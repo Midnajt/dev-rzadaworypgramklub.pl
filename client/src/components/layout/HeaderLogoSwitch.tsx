@@ -83,7 +83,7 @@ export function HeaderLogoSwitch() {
                     aria-pressed={scaleStep === step}
                     onClick={() => setHeaderLogoScale(step)}
                   >
-                    {t("logoSwitch.sizeOption", { percent: 100 + index * 5 })}
+                    {t("logoSwitch.sizeOption", { percent: 100 - index * 5 })}
                   </button>
                 );
               })}
