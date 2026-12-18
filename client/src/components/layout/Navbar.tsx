@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { navItems } from "@/config/nav";
 import { assets } from "@/config/assets";
 import { site } from "@/config/site";
-import { useHeaderLzs } from "@/lib/header-lzs";
 import { useHashView } from "@/lib/hash-view";
 import { useSiteContent } from "@/lib/SiteContentProvider";
 import { useNarrowHeader } from "@/lib/use-media";
@@ -14,7 +13,6 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
   const { t } = useTranslation();
-  const showLzs = useHeaderLzs();
   const { view } = useHashView();
   const { posts } = useSiteContent();
   const items = navItems(posts);
@@ -180,17 +178,15 @@ export function Navbar() {
             <a className="nav-login" href={site.amodit} rel="noopener noreferrer" target="_blank">
               {t("nav.login")}
             </a>
-            {showLzs ? (
-              <a
-                className="logo-lockup__lzs"
-                href={site.lzs}
-                rel="noopener noreferrer"
-                target="_blank"
-                aria-label={t("footer.lzsLogoLabel", { org: site.address.org })}
-              >
-                <img src={assets.logo} alt="" width={192} height={192} />
-              </a>
-            ) : null}
+            <a
+              className="logo-lockup__lzs"
+              href={site.lzs}
+              rel="noopener noreferrer"
+              target="_blank"
+              aria-label={t("footer.lzsLogoLabel", { org: site.address.org })}
+            >
+              <img src={assets.logo} alt="" width={192} height={192} />
+            </a>
           </div>
           <button
             ref={toggleRef}
