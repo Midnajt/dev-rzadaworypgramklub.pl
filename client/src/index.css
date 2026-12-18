@@ -49,7 +49,6 @@
   --nav-logo-h: calc(clamp(7.5rem, 10vw, 9rem) * var(--nav-logo-scale));
   --header-h: calc(var(--nav-logo-h) + 1rem);
   --chrome-h: var(--header-h);
-  --logo-switch-extra: 0px;
   --edge-btn: 52px;
   --edge-gap: 8px;
   --edge-offset: 12px;
@@ -66,8 +65,4 @@ html {
   :root {
     --nav-logo-h: calc(6rem * var(--nav-logo-scale));
   }
-}
-
-html:has(.logo-switch.is-open) {
-  --logo-switch-extra: var(--edge-btn);
 }
