@@ -235,7 +235,7 @@ Ta sama lista infolinii co w stopce (punkt 2) oraz logo „Witaj w Klubie”. St
 
 ## 5. Aktualności (51 wpisów na starym WordPressie)
 
-**Decyzja z 17.11.2026:** na nową stronę wchodzą tylko wpisy z datą **od 1 stycznia 2025**. W `client/src/content/news.ts` są pełne wpisy 2026 (`newsPosts`) i tytuły z 2025 (`newsArchive`). Wpisy z lat **2022, 2023 i 2024 nie trafiają** ani do listy, ani do archiwum, ani jako pełne artykuły. Tabele tych lat zostają jako inwentaryzacja starego WordPressa — to nie jest lista do przeniesienia.
+**Decyzja z 17.11.2026, uzupełniona 18.12.2026:** na nową stronę wchodzą tylko pełne artykuły z datą **od 1 stycznia 2025**, dziś w `client/public/content/news/news.json` (edycja 2026). Sekcja archiwum i tytuły z 2025 zeszły ze strony i nie wracają. Wpisy z lat **2022, 2023 i 2024** też nie trafiają jako artykuły. Tabele tych lat zostają jako inwentaryzacja starego WordPressa — to nie jest lista do przeniesienia.
 
 Każdy wpis jest podpisany: „Zespół Operatora Krajowego Rządowego Programu „KLUB” / Krajowe Zrzeszenie LZS”. Większość ma miniaturę z logo „Witaj w Klubie” (`Logo-Witaj-w-Klubie-RGB-na_bialym_pasku_*.jpg`).
 

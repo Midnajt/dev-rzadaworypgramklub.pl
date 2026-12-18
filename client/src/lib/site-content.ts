@@ -1,12 +1,11 @@
 import type { Photo } from "react-photo-album";
-import type { NewsListing, NewsPost } from "@/content/news";
+import type { NewsPost } from "@/content/news";
 
 export const NEWS_MIN_DATE = "2025-01-01";
 
 export type SiteContent = {
   photos: Photo[];
   posts: NewsPost[];
-  archive: NewsListing[];
 };
 
 export type SiteContentStatus = "loading" | "ready" | "error";
@@ -14,7 +13,6 @@ export type SiteContentStatus = "loading" | "ready" | "error";
 export const emptySiteContent: SiteContent = {
   photos: [],
   posts: [],
-  archive: [],
 };
 
 export function contentUrl(path: string): string {
@@ -126,17 +124,6 @@ function parsePost(raw: unknown): NewsPost | undefined {
   return post;
 }
 
-function parseListing(raw: unknown): NewsListing | undefined {
-  if (!raw || typeof raw !== "object") return undefined;
-  const record = raw as Record<string, unknown>;
-  const slug = asString(record.slug);
-  const date = asString(record.date);
-  const title = asString(record.title);
-  if (!slug || !date || !title) return undefined;
-  if (!isIsoDate(date) || date < NEWS_MIN_DATE || !isSlug(slug)) return undefined;
-  return { slug, date, title };
-}
-
 function parsePosts(raw: unknown): NewsPost[] {
   if (!raw || typeof raw !== "object") return [];
   const posts = (raw as { posts?: unknown }).posts;
@@ -144,16 +131,6 @@ function parsePosts(raw: unknown): NewsPost[] {
   return posts.flatMap((item) => {
     const post = parsePost(item);
     return post ? [post] : [];
-  });
-}
-
-function parseArchive(raw: unknown): NewsListing[] {
-  if (!raw || typeof raw !== "object") return [];
-  const items = (raw as { items?: unknown }).items;
-  if (!Array.isArray(items)) return [];
-  return items.flatMap((item) => {
-    const listing = parseListing(item);
-    return listing ? [listing] : [];
   });
 }
 
@@ -169,22 +146,19 @@ export function findNewsPost(posts: NewsPost[], slug: string | undefined): NewsP
 export type SiteManifest = {
   gallery: { file: string; alt: string }[];
   posts: NewsPost[];
-  archive: NewsListing[];
 };
 
 export async function loadSiteManifest(): Promise<SiteManifest> {
-  const [galleryRaw, newsRaw, archiveRaw] = await Promise.all([
+  const [galleryRaw, newsRaw] = await Promise.all([
     fetchJson("content/gallery/gallery.json"),
     fetchJson("content/news/news.json"),
-    fetchJson("content/news/archive.json"),
   ]);
-  if (galleryRaw === undefined && newsRaw === undefined && archiveRaw === undefined) {
+  if (galleryRaw === undefined && newsRaw === undefined) {
     throw new Error("site content unavailable");
   }
   return {
     gallery: parseGallery(galleryRaw),
     posts: parsePosts(newsRaw).sort(byDateDesc),
-    archive: parseArchive(archiveRaw).sort(byDateDesc),
   };
 }
 

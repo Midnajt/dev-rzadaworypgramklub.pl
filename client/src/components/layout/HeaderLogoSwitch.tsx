@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { FiCode } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { setHeaderLzs, useHeaderLzs } from "@/lib/header-lzs";
-import { LOGO_SCALE_STEPS, setHeaderLogoScale, useHeaderLogoScale, type LogoScaleStep } from "@/lib/header-logo-scale";
 import { cn } from "@/lib/utils";
 
 export function HeaderLogoSwitch() {
   const { t } = useTranslation();
   const show = useHeaderLzs();
-  const scaleStep = useHeaderLogoScale();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -67,26 +65,6 @@ export function HeaderLogoSwitch() {
               >
                 {t("logoSwitch.off")}
               </button>
-            </div>
-          </div>
-          <div className="logo-switch__row">
-            <p className="logo-switch__title">{t("logoSwitch.size")}</p>
-            <div className="logo-switch__options" role="group" aria-label={t("logoSwitch.size")}>
-              {LOGO_SCALE_STEPS.map((scale, index) => {
-                const step = index as LogoScaleStep;
-                return (
-                  <button
-                    key={scale}
-                    type="button"
-                    className={cn("logo-switch__option logo-switch__option--size", scaleStep === step && "is-active")}
-                    tabIndex={open ? 0 : -1}
-                    aria-pressed={scaleStep === step}
-                    onClick={() => setHeaderLogoScale(step)}
-                  >
-                    {t("logoSwitch.sizeOption", { percent: 100 - index * 5 })}
-                  </button>
-                );
-              })}
             </div>
           </div>
         </div>

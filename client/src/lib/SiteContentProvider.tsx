@@ -30,7 +30,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         setData({
           photos: [],
           posts: manifest.posts,
-          archive: manifest.archive,
         });
         setStatus("ready");
         const photos = await loadGalleryPhotos(manifest.gallery);
@@ -38,7 +37,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         setData({
           photos,
           posts: manifest.posts,
-          archive: manifest.archive,
         });
         setPhotosReady(true);
       })
