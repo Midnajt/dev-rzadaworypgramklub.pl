@@ -152,10 +152,8 @@
   "news": {
     "eyebrow": "Aktualności",
     "title": "Aktualności",
-    "lead": "Komunikaty Operatora Krajowego — edycja 2026 w całości, rok 2025 jako archiwum tytułów.",
+    "lead": "Komunikaty Operatora Krajowego z edycji 2026.",
     "back": "Wróć do listy aktualności",
-    "archiveTitle": "Archiwum",
-    "archiveLead": "Wpisy z 2025 roku.",
     "empty": "Brak aktualności."
   },
   "content": {
@@ -277,9 +275,7 @@
     "close": "Zamknij ustawienia logo",
     "title": "Logo LZS",
     "on": "Włącz",
-    "off": "Wyłącz",
-    "size": "Rozmiar",
-    "sizeOption": "{{percent}}%"
+    "off": "Wyłącz"
   },
   "footer": {
     "nav": "Nawigacja w stopce",

@@ -1,4 +1,4 @@
-import { newsArchiveAnchor, newsPostAnchor, type NewsPost } from "@/content/news";
+import { newsPostAnchor, type NewsPost } from "@/content/news";
 import { faqCategories } from "@/content/faq";
 import type { ViewName } from "@/lib/hash-view";
 
@@ -85,12 +85,6 @@ const NAV_ITEMS_BASE: NavItem[] = [
         labelKey: "nav.allPosts",
         lead: "",
         links: [{ id: "all-posts", label: "", href: "#/aktualnosci" }],
-      },
-      {
-        id: "archive",
-        labelKey: "news.archiveTitle",
-        lead: "",
-        links: [{ id: "archive", label: "", href: `#/aktualnosci/${newsArchiveAnchor}` }],
       },
     ],
   },

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { assets } from "@/config/assets";
-import { newsArchiveAnchor } from "@/content/news";
 import { mobileDestinations, navItems, type MobileEntry, type NavItem } from "@/config/nav";
 import { site } from "@/config/site";
 import { useHashView, viewHref } from "@/lib/hash-view";
@@ -20,7 +19,7 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
 
 function entriesFor(
   item: NavItem,
-  labels: { homePage: string; allPosts: string; archive: string; faqPage: string },
+  labels: { homePage: string; allPosts: string; faqPage: string },
 ): MobileEntry[] {
   if (item.id === "home") {
     return [{ id: "home-root", label: labels.homePage, href: "#" }, ...mobileDestinations(item)];
@@ -28,7 +27,6 @@ function entriesFor(
   if (item.id === "news") {
     return [
       { id: "all-posts", label: labels.allPosts, href: "#/aktualnosci" },
-      { id: "archive", label: labels.archive, href: `#/aktualnosci/${newsArchiveAnchor}` },
       ...mobileDestinations(item),
     ];
   }
@@ -79,7 +77,6 @@ export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: ()
     const entries = entriesFor(section, {
       homePage: t("nav.homePage"),
       allPosts: t("nav.allPosts"),
-      archive: t("news.archiveTitle"),
       faqPage: t("nav.faqPage"),
     });
     return (

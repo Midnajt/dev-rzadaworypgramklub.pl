@@ -356,28 +356,6 @@
   color: var(--color-text-muted);
 }
 
-.news-archive__heading {
-  scroll-margin-top: calc(var(--header-h) + 1rem);
-}
-
-.news-year {
-  margin-top: var(--space-lg);
-}
-
-.news-archive {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.news-archive li {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: var(--space-md);
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
 .content-status {
   margin: 0;
   color: var(--color-text-muted);

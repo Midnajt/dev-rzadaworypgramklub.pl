@@ -39,7 +39,7 @@ Wszystkie commity agenta idą na gałąź **`cursor-agent`** (baza `main`). Nie 
 
 # Aktualności
 
-Na stronę wchodzą tylko wpisy od 1 stycznia 2025. Pełne artykuły są w `client/public/content/news/news.json`, tytuły archiwum 2025 w `archive.json`. Galeria: `client/public/content/gallery/`. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
+Na stronę wchodzą tylko wpisy od 1 stycznia 2025. Pełne artykuły są w `client/public/content/news/news.json`. Archiwum tytułów (w tym rok 2025) nie wraca. Galeria: `client/public/content/gallery/`. Tabel 2022–2024 w `docs/old-website-info.md` nie przenoś z powrotem.
 
 # Raporty
 
@@ -327,3 +327,7 @@ Sprawdzone na localhost:5173 (16 pozycji od Dolnośląskiego do Zachodniopomorsk
 Rząd „Rozmiar” w panelu logo ma przyciski 100%, 95%, 90% i 85%: 100% zostaje dotychczasową wielkością znaku programu i okrągłego LZS, a kolejne kroki mnożą `--nav-logo-h` przez 0,95, 0,9 i 0,85, więc oba znaki i belka maleją razem.
 Wybór nadal siedzi w `localStorage` (`header-logo-scale`); stopka się nie zmienia, a „Włącz” i „Wyłącz” przy LZS działają niezależnie.
 Sprawdzone na localhost:5173 (okno 1229 px: 100% to 139×123 i 96×96, 85% to 118×105 i 82×82; 390 px: LZS kończy się 16 px przed hamburgerem; `#/regulamin` ma padding równy belce). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/rozmiar_logo_pomniejszanie_20261214.md`.
+
+Z panelu logo zszedł rząd „Rozmiar”, a znak programu i okrągłe LZS w nagłówku stoją na 85% dotychczasowej wielkości (`--nav-logo-scale: 0.85`); belka maleje razem z nimi, stopka zostaje przy 4,75 rem.
+Z aktualności zeszła sekcja archiwum, pozycja w menu i plik `archive.json`; `#/aktualnosci/archiwum` otwiera 404, a instrukcja w `client/public/README.md` nie wspomina już spisu tytułów.
+Sprawdzone na localhost:5173 (1280 px: znak 123×109, belka 125, panel bez „Rozmiar”, sześć kart 2026, 404; 390 px: znak 92×82, hamburger 15 px za LZS). Na FTP nic nie poszło. Szczegóły: `.cursor/reports/logo_85_bez_archiwum_20261218.md`.

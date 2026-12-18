@@ -7,8 +7,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { newsArchiveAnchor } from "@/content/news";
-
 // New view: extend ViewName, add a case in parseHash and viewHref,
 // a branch in App.tsx, meta keys in DocumentMeta and the hash in HASH_PAGES (vite.config.ts).
 export type ViewName =
@@ -39,9 +37,6 @@ export function parseHash(raw: string): HashView {
     case "aktualnosci": {
       const segment = rest[0];
       if (!segment) return { name: "news" };
-      if (segment === newsArchiveAnchor && rest.length === 1) {
-        return { name: "news", anchor: segment };
-      }
       const anchor = rest[1];
       return anchor ? { name: "news", slug: segment, anchor } : { name: "news", slug: segment };
     }

@@ -19,7 +19,6 @@ content/
     …
   news/
     news.json       ← pełne artykuły (od 2025, zwykle 2026)
-    archive.json    ← same tytuły archiwum (rok 2025)
     2026-04-29.jpg  ← zdjęcie nad artykułem (opcjonalne)
 ```
 
@@ -71,10 +70,7 @@ Przesuń bloki `{ "file": … }` w `gallery.json`. Samych plików nie trzeba prz
 
 ## Aktualności (`#/aktualnosci`)
 
-Są dwa pliki:
-
-- **`news.json`** — pełny artykuł (data, tytuł, tekst, opcjonalnie zdjęcie i PDF). Adres: `/#/aktualnosci/ten-slug`.
-- **`archive.json`** — tylko data i tytuł (rok 2025). Te pozycje **nie** otwierają się jako artykuł.
+Pełny artykuł (data, tytuł, tekst, opcjonalnie zdjęcie i PDF) jest w **`news.json`**. Adres: `/#/aktualnosci/ten-slug`.
 
 Strona pokazuje wyłącznie wpisy z datą **od 1 stycznia 2025**. Starszych nie dodawaj. Lista i menu biorą cztery najnowsze według daty, więc nowy wpis nie musi stać na górze pliku.
 
@@ -119,10 +115,6 @@ Przykład (skrócony):
 
 1. W `news.json` usuń cały obiekt wpisu.
 2. Skasuj jego zdjęcie z `content/news/`, jeśli było.
-
-### Archiwum (tylko tytuł, bez treści)
-
-Edytuj `content/news/archive.json`. Pola: `slug`, `date`, `title`. Ten slug **nie** otwiera artykułu — służy tylko do spisu. Usuwanie: wykreśl obiekt z tablicy `"items"`.
 
 ---
 

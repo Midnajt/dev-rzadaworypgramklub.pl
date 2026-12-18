@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Reveal } from "@/components/motion/Reveal";
 import { HashLink } from "@/components/layout/HashLink";
 import { PageFrame } from "@/components/layout/PageBanner";
-import { newsArchiveAnchor, newsPostAnchor, newsYear } from "@/content/news";
+import { newsPostAnchor } from "@/content/news";
 import { formatDate } from "@/lib/format-date";
 import { useHashView } from "@/lib/hash-view";
 import { useSiteContent } from "@/lib/SiteContentProvider";
@@ -11,7 +11,7 @@ import { NotFoundPage } from "./NotFoundPage";
 export function NewsPage() {
   const { t } = useTranslation();
   const { view } = useHashView();
-  const { posts, archive, findPost, status } = useSiteContent();
+  const { posts, findPost, status } = useSiteContent();
 
   if (view.slug) {
     if (status === "loading") {
@@ -54,13 +54,6 @@ export function NewsPage() {
     );
   }
 
-  const archiveByYear = archive.reduce<Record<string, typeof archive>>((acc, item) => {
-    const year = newsYear(item.date);
-    acc[year] ??= [];
-    acc[year].push(item);
-    return acc;
-  }, {});
-
   const message =
     status === "loading"
       ? t("content.loading")
@@ -97,31 +90,6 @@ export function NewsPage() {
           ) : null}
         </div>
       </section>
-      {archive.length > 0 ? (
-        <section className="section section--surface">
-          <div className="container">
-            <h2 id={newsArchiveAnchor} className="news-archive__heading">
-              {t("news.archiveTitle")}
-            </h2>
-            <p>{t("news.archiveLead")}</p>
-            {Object.keys(archiveByYear)
-              .sort((a, b) => Number(b) - Number(a))
-              .map((year) => (
-                <Reveal key={year} className="news-year">
-                  <h3>{year}</h3>
-                  <ul className="news-archive">
-                    {archiveByYear[year].map((item) => (
-                      <li key={item.slug}>
-                        <time dateTime={item.date}>{formatDate(item.date)}</time>
-                        <span>{item.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-          </div>
-        </section>
-      ) : null}
     </PageFrame>
   );
 }
